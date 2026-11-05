@@ -2,13 +2,11 @@
 title: Harmonized Central Credit Responsibility Database (HCRC) - Data Manual
 subtitle: Extraction Date - June 2024
 author: BPLIM
-date: '2026-10-29'
+date: '2026-11-04'
 abstract: The Portuguese Central Credit Register (with the database prior to August 2018 known as the Old CRC) underwent a major revision in September, 2018 and was replaced by a new reporting system (known as the New CRC) which started to collect granular credit data at the instrument level, as framed by ECB's Regulation (EU) 2016/867 of 18 May 2016 and Banco de Portugal's Instruction No. 17/2018. This revision has important implications for researchers who are interested in analyzing Portuguese credit market covering the transition period. In particular, there are important series breaks that might affect researchers' analysis for several reasons. First of all, the New CRC reports information on a loan-by-loan basis while the Old CRC collects data on a exposure-by-exposure basis. Second, the New CRC starts to collect credit instruments that were not mandatory for the participating institutions to report under the framework of the Old CRC. Meanwhile, some information that was previously reported in the Old CRC is no longer available in the New CRC. Third, reporting thresholds for certain credit products, such as factoring products, have changed. The Harmonized Central Credit Responsibility Database (HCRC) aims to build compatible series between the Old CRC and the New CRC by selecting a set of most relevant variables and adopting necessary steps to harmonize the data. The database covers the period from 2009 to 2023 and consists of information aggregated at the firm and bank-firm level. Data constructed at exposure level mimicking the data structure of the Old CRC is only available to internal researchers upon request. Data is prepared at monthly frequency and is updated annually.
 keywords: Old CRC, New CRC, revision, loan-by-loan, exposure-by-exposure, harmonized data, firm level, bank-firm level.
 doi: 10.17900/HCRC.Jun2024.V1.
 pdf-engine: pdflatex
-execute:
-  echo: false
 format:
   pdf:
     toc: true
@@ -18,7 +16,6 @@ format:
     code-fold: true
     code-copy: true
     theme: default
-jupyter: python3
 ---
 
 
@@ -75,7 +72,7 @@ Some entities participating in CRC have experienced acquisitions and/or mergers,
 
 It's worthwhile to note that the coverage of borrowers in HCRC changed over time due to the change in classifying individual entrepreneurs in January, 2009[^5] and the cessation of reporting different responsibility levels in the case of joint credit in September, 2018[^6].
 
-[^5]: The Portuguese Credit Register has undergone a major revision in 2009, framed by Decree-Law No. 204/2008 of October 14. In this revision, individual entrepreneurs were reassigned NIPC codes that either begin with 5 or 9 (consistent with a firm) or 1 or 2 (consistent with an individual). As a result, discontinuities in the coverage of firms of different types and a noticeable gap in firm exits and entries are observed. 
+[^5]: The Portuguese Credit Register has undergone a major revision in 2009, framed by Decree-Law No. 204/2008 of October 14. In this revision, individual entrepreneurs were reassigned NIPC codes that either begin with 5 or 9 (consistent with a firm) or 1 or 2 (consistent with an individual). As a result, discontinuities in the coverage of firms of different types and a noticeable gap in firm exits and entries are observed.
 
 [^6]: Despite that fact that the New CRC, launched in September 2018, reports more granular data on credit, it stops distinguishing different responsibility levels (i.e., first debtor and the rest of the debtors), which has much less impact on corporate financing than household financing.
 
@@ -114,28 +111,28 @@ The data files are organized with the following nomenclature:
 where *METH* denotes the method used to prepare the data (*“A”* for Anonymized and *“P”* for Perturbed), *MMMYY* denotes the extraction date (eg: JUN24), and *version* denotes the data version (eg: V01).
 Each row corresponds to a firm across a period.
 
-**Firm Credit Outstanding & Bank Relationship File (COBR)**: 
+**Firm Credit Outstanding & Bank Relationship File (COBR)**:
 
 ***HCRC_METH_fFRM_YYYY_MMMYY_COBR_version.dta***
 
 where *METH* denotes the method used to prepare the data (*“A”* for Anonymized, *“P”* for Perturbed, and *“R”* for randomized), *f* denotes the data frequency (M for monthly frequency), *YYYY* is the reporting year, *MMMYY* denotes the extraction date (eg: JUN2024), *COBR* denotes credit outstanding & bank relationship, and *version* denotes the data version (eg: V01).
 Each row corresponds to a firm in a given month.
 
-**Bank-Firm Credit Outstanding File (CO)**: 
+**Bank-Firm Credit Outstanding File (CO)**:
 
 ***HCRC_METH_fFRMBNK_YYYY_MMMYY_CO_version.dta***
 
 where *METH* denotes the method used to prepare the data (*“A”* for Anonymized, *“P”* for Perturbed, and *“R”* for randomized), *f* denotes the data frequency (M for monthly frequency), *YYYY* is the reporting year, *MMMYY* denotes the extraction date (eg: JUN2024), *CO* denotes credit outstanding, and *version* denotes the data version (eg: V01).
 Each row corresponds to a bank-firm pair in a given month.
 
-**Credit Exposure File (EXP)**: 
+**Credit Exposure File (EXP)**:
 
 ***HCRC_METH_fFRMEXP_YYYY_MMMYY_PROD_version.dta***
 
 where *METH* denotes the method used to prepare the data (*“A”* for Anonymized, *“P”* for Perturbed, and *“R”* for randomized), *f* denotes the data frequency (M for monthly frequency), *YYYY* is the reporting year, *MMMYY* denotes the extraction date (eg: JUN2024), *PROD* denotes the data product (*“BAL”* for general characteristics and *“COLL”* for collateral), and *version* denotes the data version (eg: V01).
 Each row corresponds to one exposure in a given month, with the exposure characterized according to a set of predefined variables (responsibility level, financial product, original maturity, residual maturity, and overdue class).
 
-Note that the **Bank-Firm Credit Outstanding File (CO)** and the **Credit Exposure File (EXP)** are only available to internal researchers.
+Note that the **Credit Exposure File (EXP)** is only available to internal researchers.
 
 Whenever possible, labels and value labels are attributed to categorical variables. To preserve confidentiality, identification of firms, banks and credit exposures are anonymized through unique identifiers and the variable values are perturbed/randomized for external researchers. The anonymized firm identifier is denoted as *tina*, the anonymized bank identifier is denoted as *bina*, and the anonymized credit exposure identifier is denoted as *cina*.
 
@@ -190,8 +187,8 @@ Below we provide a general description of the variables included in each data fi
 
 `Bank identifier` (*bina*) - Unique identifier that enables tracking creditors over time. *bina* is the anonymized bank identification number, available in the bank-firm credit outstanding file (CO) and the credit exposure file (EXP).
 
-`Credit exposure identifier` (*cina*) - Identifier for each credit exposure.[^9] *cina* is the anonymized credit exposure identification number, only available in the credit exposure file (EXP).
-The credit exposure identifier changes on a monthly basis, therefore cannot be used to follow a credit over time. This variable is, however, useful to merge the auxiliary data file of collateral (COL) with the exposure characteristics and credit amount (BAL) file.
+`Credit exposure identifier` (*cina*) - Identifier for each credit exposure. *cina* is the anonymized credit exposure identification number, only available in the credit exposure file (EXP).
+Up to September 2018, the credit exposure identifier changes on a monthly basis, therefore cannot be used to follow a credit the entire period. This variable is, however, useful to merge the auxiliary data file of collateral (COL) with the exposure characteristics and credit amount (BAL) file.
 
 `Reference month of the data` (*date*)  - Reference month of the data
 
@@ -203,8 +200,6 @@ participating institution itself. These firms are excluded from the
 Harmonized Central Credit Responsibility Database (HCRC).
 
 [^8]: The Credit Exposure File is only available to internal researchers.
-
-[^9]: Credit exposure identifiers (*cina*) are only available after 2009.
 
 ### B2. General Characteristics
 
@@ -276,7 +271,7 @@ This variable is only available from 2009 onwards.
 | 2 | Current account (credit lines) |
 | 3 | Overdrafts on deposit accounts |
 | 4 | Recourse factoring |
-| 5 | None-recourse factoring |
+| 5 | Non-recourse factoring |
 | 6 | Real estate leasing |
 | 7 | Non-real estate leasing |
 | 8 | Financing to the corporate activity or equivalent |
@@ -309,11 +304,11 @@ the following mapping strategy.
 |3|	Overdrafts on deposit accounts  |8|	Overdraft facilities - with domiciliating wages, repayment term equal to or less than one month | |	| |	|
 |3|	Overdrafts on deposit accounts  |9|	Overdraft facilities - without domiciliating wages, and repayment term equal to or less than one month | |	| |	|
 |4|	Recourse factoring |19| Factoring	|2 | Recourse	| |	|
-|5|	None-recourse factoring  | 19| Factoring	|1 | Non-Recourse	| |	|
+|5|	Non-recourse factoring  | 19| Factoring	|1 | Non-Recourse	| |	|
 |4|	Recourse factoring |20| Confirming	|2 | Recourse	| |	|
-|5|	None-recourse factoring  | 20| Confirming	|1 | Non-Recourse	| |	|
+|5|	Non-recourse factoring  | 20| Confirming	|1 | Non-Recourse	| |	|
 |4|	Recourse factoring |21| Other commercial accounts receivable	|2 | Recourse	| |	|
-|5|	None-recourse factoring  |21| Other commercial accounts receivable	|1 | Non-Recourse	| |	|
+|5|	Non-recourse factoring  |21| Other commercial accounts receivable	|1 | Non-Recourse	| |	|
 |6|	Real estate leasing |22| Real estate financial lease	| |	| |	|
 |7|	Non-real estate leasing |23|	Non-real estate financial lease	| |	 |	||
 |8| Financing to the corporate activity or equivalent |17| Non-renewable credit	 | |	| |	|
@@ -444,7 +439,7 @@ The credit amount variables identify the total amount outstanding of a credit
 exposure in different credit situations. Loans of the same debtor and creditor
 with identical characteristics are aggregated into a single exposure.
 
-Given different credit situations[^10], we have constructed credit amount variables
+Given different credit situations[^9], we have constructed credit amount variables
 as regular credit (*valor_reg*), Overdue credit (*valor_vencido*), and
 Written-off credit (*valor_abatv*).
 
@@ -452,12 +447,12 @@ Given substantial breaks in the series caused by changes in regulatory reporting
 frameworks, potential credit (valor_pot) is excluded from the standard datasets and is
 only available upon request. Any longitudinal or panel data analysis should be conducted
 with particular caution, as changes in reporting requirements may affect the consistency
-and comparability of the variable across time.[^11]
+and comparability of the variable across time.[^10]
 
 Note that regardless of the denominated currency, the credit amount variables
 are always expressed in euro units.
 
-[^10]: Regular credit (*valor_reg*) represents the total amount of credit in good
+[^9]: Regular credit (*valor_reg*) represents the total amount of credit in good
 standing. All outstanding credit recorded as non-performing (including overdue,
 renegotiated credit, and overdue credit in litigation) are aggregated to calculate
 overdue credit (*valor_vencido*). Written-off credit (*valor_abatv*) records credit
@@ -465,7 +460,7 @@ that became so seriously delinquent that the creditor has given up on being paid
 It also includes written-off credit filed in court.
 
 
-[^11]: Potential credit (*valor_pot*) represents the revocable and irrevocable
+[^10]: Potential credit (*valor_pot*) represents the revocable and irrevocable
 commitments of the participating entities. Examples of potential credit include
 unused amounts of credit cards/credit lines, and bank
 guarantees.
@@ -665,12 +660,12 @@ lending share to a firm.
 
 For a description of each variable in each dataset, summary statistics for each dataset and a metafiles for each dataset, please check the following auxiliary files:
 
-| Data File | Metafiles  | Variables Description | Summary Statistics | 
-| :---- | :----: | :----: | :----: |  
-| Credit Exposure File (EXP): General|    [meta_hcrc_bal](./aux_files/metafiles/HCRC_meta_MFRMEXP_JUN24_BAL_V01.xlsx) | [var_hcrc_bal](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_bal](.aux_files/descriptive_statistics/HCRC_metastats_MFRMEXP_2023_JUN24_BAL_V01.xlsx) | 
-| Credit Exposure File (EXP): Collateral|    [meta_hcrc_coll](./aux_files/metafiles/HCRC_meta_MFRMEXP_JUN24_COLL_V01.xlsx) | [var_hcrc_coll](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_coll](./aux_files/descriptive_statistics/HCRC_metastats_MFRMEXP_2023_JUN24_COLL_V01.xlsx) | 
-| Firm Level Credit Outstanding & Bank Relationship file (COBR)|    [meta_hcrc_cobr](./aux_files/metafiles/HCRC_meta_MFRM_JUN23_COBR_V01.xlsx) | [var_hcrc_cobr](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_cobr](./aux_files/descriptive_statistics/HCRC_metastats_MFRM_2023_JUN24_COBR_V01.xlsx) | 
-| Bank-Firm Level Credit Outstanding File (CO)|    [meta_hcrc_co](./aux_files/metafiles/HCRC_meta_MFRMBNK_JUN24_CO_V01.xlsx) | [var_hcrc_co](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_co](./aux_files/descriptive_statistics/HCRC_metastats_MFRMBNK_2023_JUN24_CO_V01.xlsx) | 
+| Data File | Metafiles  | Variables Description | Summary Statistics |
+| :---- | :----: | :----: | :----: |
+| Credit Exposure File (EXP): General|    [meta_hcrc_bal](./aux_files/metafiles/HCRC_meta_MFRMEXP_JUN24_BAL_V01.xlsx) | [var_hcrc_bal](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_bal](.aux_files/descriptive_statistics/HCRC_metastats_MFRMEXP_2023_JUN24_BAL_V01.xlsx) |
+| Credit Exposure File (EXP): Collateral|    [meta_hcrc_coll](./aux_files/metafiles/HCRC_meta_MFRMEXP_JUN24_COLL_V01.xlsx) | [var_hcrc_coll](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_coll](./aux_files/descriptive_statistics/HCRC_metastats_MFRMEXP_2023_JUN24_COLL_V01.xlsx) |
+| Firm Level Credit Outstanding & Bank Relationship file (COBR)|    [meta_hcrc_cobr](./aux_files/metafiles/HCRC_meta_MFRM_JUN23_COBR_V01.xlsx) | [var_hcrc_cobr](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_cobr](./aux_files/descriptive_statistics/HCRC_metastats_MFRM_2023_JUN24_COBR_V01.xlsx) |
+| Bank-Firm Level Credit Outstanding File (CO)|    [meta_hcrc_co](./aux_files/metafiles/HCRC_meta_MFRMBNK_JUN24_CO_V01.xlsx) | [var_hcrc_co](./aux_files/variables_description/var_hcrc.html) |     [stat_hcrc_co](./aux_files/descriptive_statistics/HCRC_metastats_MFRMBNK_2023_JUN24_CO_V01.xlsx) |
 
 
 The Summary Statistics and Dataset Description files are available on BPLIM's servers.
@@ -732,7 +727,7 @@ Below is a list of main references:
 
 Banco de Portugal Microdata Research Laboratory (BPLIM) (2024): Harmonized Central Credit Responsibility Database. Extraction: June 2024. Version: V1. Banco de Portugal - BPLIM. Dataset. https://doi.org/10.17900/HCRC.Jun2024.V1
 
-To cite this data set you can use the package biblatex with the following BibTeX entry: 
+To cite this data set you can use the package biblatex with the following BibTeX entry:
 
 
 
@@ -752,4 +747,3 @@ doi = {10.17900/HCRC.Jun2024.V1},
 url = {https://doi.org/10.17900/HCRC.Jun2024.V1}
 }
 ```
-
